@@ -2,25 +2,54 @@
 
 :root {
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #0a101a;
+  --navbar: #0f1726;
+  --button: #55e6a5;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-manrope);
-  --font-mono: var(--font-geist-mono);
+  --color-navbar: var(--navbar);
+  --color-button: var(--button);
+  --font-manrope: var(--font-manrope);
+  --font-poppins: var(--font-poppins);
+  --font-jakarta: var(--font-jakarta);
 }
 
-@media (prefers-color-scheme: dark) {
+/* @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
+    --background: #0A101A;
     --foreground: #ededed;
+    --navbar: #0f1726;
   }
+} */
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-sans);
+  background: var(--foreground);
+  color: var(--background);
+  font-family: var(--font-jakarta);
 }
+
+.backgroundImage {
+  background-image: url("../public/images/paper-background.jpg");
+  background-size: cover;
+}
+
+.backgroundImageAnimation {
+  animation: backgroundImageAnimation 10s linear infinite;
+}
+
+@keyframes backgroundImageAnimation {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+

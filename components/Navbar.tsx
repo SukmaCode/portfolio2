@@ -1,24 +1,28 @@
+const navLinks: { href: string; label: string }[] = [
+  { href: "#home", label: "HOME" },
+  { href: "#about", label: "ABOUT" },
+  { href: "#projects", label: "PROJECT" },
+  { href: "#contact", label: "CONTACT" },
+];
+
 export default function Navbar() {
   return (
-    <header>
-      <nav aria-label="Main navigation" className="w-full flex items-center justify-between">
-        <a href="/" aria-label="Go to homepage">
-          {/* <img src="/logo.png" alt="Galang" /> */}
-          <p className="text-xl font-bold">Galang</p>
-        </a>
+    <header className="w-full fixed top-0 left-0 bg-button right-0 z-50 flex items-center justify-center">
+      <nav
+        aria-label="Navigation"
+        className="w-1/2 py-4 rounded-full flex items-center justify-center"
+      >
         <ul className="flex gap-4">
-          <li>
-            <a href="/">Home</a>
-          </li>
-          <li>
-            <a href="/about">About</a>
-          </li>
-          <li>
-            <a href="/projects">Projects</a>
-          </li>
-          <li>
-            <a href="/contact">Contact</a>
-          </li>
+          {navLinks.map((link) => (
+            <li key={link.href}>
+              <a
+                href={link.href}
+                className="text-sm text-foreground font-semibold tracking-wide"
+              >
+                {link.label}
+              </a>
+            </li>
+          ))}
         </ul>
       </nav>
     </header>
