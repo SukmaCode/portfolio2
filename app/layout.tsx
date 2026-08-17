@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { manropeFont, jakartaFont, poppinsFont } from "@/fonts";
 import Navbar from "@/components/Navbar";
+import TabBar from "@/components/TabBar";
+import SmoothScroll from "@/components/SmoothScroll";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -78,7 +80,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="min-h-full flex flex-col">
         <Navbar />
+        <SmoothScroll />
         {children}
+        <TabBar />
       </body>
     </html>
   );
